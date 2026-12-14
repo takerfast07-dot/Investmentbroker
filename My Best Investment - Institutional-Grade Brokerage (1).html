@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Best Investment | Institutional-Grade Investing & Wealth Management</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter & JetBrains Mono for financial figures -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            surface: '#111827',
+            surfaceElevated: '#161F33',
+            borderSubtle: '#1F2937',
+            emeraldBrand: '#10B981',
+            goldBrand: '#F59E0B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle animations and ticker styling */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 36s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    /* Custom range slider styling for the Compound Growth Simulator */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1F2937;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 2px solid #090D16;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    /* Subtle grid background pattern */
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-[#090D16] text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+  <!-- ==================== TOP LIVE TICKER TAPE ==================== -->
+  <div class="bg-[#060910] border-b border-[#1F2937] text-xs py-2 overflow-hidden relative z-50">
+    <div class="ticker-track font-mono" id="top-ticker-track">
+      <!-- Populated dynamically via JS for live ticking feel -->
+    </div>
+  </div>
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#090D16]/85 backdrop-blur-xl border-b border-[#1F2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 via-[#111827] to-amber-500/20 border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:border-emerald-400 transition">
+            <!-- Custom SVG Institutional Crest / Chart Mark -->
+            <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4" class="text-amber-400" stroke="#F59E0B" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">
+              My Best <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-amber-400">Investment</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-mono mt-1">Institutional Brokerage</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#markets" class="hover:text-emerald-400 transition">Markets</a>
+          <a href="#simulator" class="hover:text-emerald-400 transition">Trading Platforms</a>
+          <a href="#solutions" class="hover:text-emerald-400 transition">Portfolios</a>
+          <a href="#insights" class="hover:text-emerald-400 transition">Insights</a>
+          <a href="#security" class="hover:text-emerald-400 transition">Security</a>
+        </nav>
+
+        <!-- Action Buttons (Desktop & Tablet) -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button onclick="openAuthModal('login')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-[#111827] border border-transparent hover:border-[#1F2937] transition">
+            Log In
+          </button>
+          <button onclick="openAuthModal('signup')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-[#090D16] bg-gradient-to-r from-emerald-400 via-emerald-500 to-amber-400 hover:from-emerald-300 hover:to-amber-300 shadow-[0_0_24px_rgba(16,185,129,0.4)] hover:shadow-[0_0_32px_rgba(16,185,129,0.65)] transition transform active:scale-95">
+            Open Account
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-[#111827] border border-[#1F2937] text-slate-200 hover:text-emerald-400 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#111827] border-b border-[#1F2937] px-4 pt-3 pb-6 space-y-3">
+      <a href="#markets" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-[#1F2937] font-medium">Markets</a>
+      <a href="#simulator" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-[#1F2937] font-medium">Trading Platforms</a>
+      <a href="#solutions" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-[#1F2937] font-medium">Portfolios</a>
+      <a href="#insights" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-[#1F2937] font-medium">Insights</a>
+      <a href="#security" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-[#1F2937] font-medium">Security</a>
+      <div class="pt-3 border-t border-[#1F2937] flex flex-col sm:hidden gap-2.5">
+        <button onclick="openAuthModal('login')" class="w-full py-3 rounded-xl text-sm font-semibold text-white bg-[#090D16] border border-[#1F2937]">
+          Log In
+        </button>
+        <button onclick="openAuthModal('signup')" class="w-full py-3 rounded-xl text-sm font-bold text-[#090D16] bg-gradient-to-r from-emerald-400 to-amber-400">
+          Open Account
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 bg-grid-pattern overflow-hidden">
+    <!-- Ambient Radial Glow Accents -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-[130px]"></div>
+    <div class="pointer-events-none absolute top-32 right-0 w-[28rem] h-[28rem] rounded-full bg-amber-500/10 blur-[140px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Column: Copy, Dual CTAs & Trust Metrics -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111827] border border-[#1F2937] text-xs font-medium text-emerald-400 shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Direct Market Access • Sub-Millisecond Execution</span>
+            <span class="text-amber-400 font-mono pl-1 border-l border-[#1F2937]">2026 Tier-1</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] text-white tracking-tight leading-[1.1]">
+            Institutional-Grade Investing, Built for <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-300 to-amber-400">Every Ambition</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Execute commission-free trades across global equities, ETFs, digital assets, and high-yield treasury reserves. Engineered with hedge-fund analytics, fractional precision from $1, and multi-layered custody protection.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+            <button onclick="openAuthModal('signup')" class="px-7 py-4 rounded-xl font-bold text-base text-[#090D16] bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.4)] transition flex items-center justify-center gap-2">
+              <span>Start Investing Free</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+            <button onclick="openDemoTradeModal('NVDA', 'NVIDIA Corp.', 142.85)" class="px-7 py-4 rounded-xl font-semibold text-base text-white bg-[#111827] hover:bg-[#161F33] border border-[#1F2937] hover:border-amber-500/50 transition flex items-center justify-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span>Launch Live Demo Terminal</span>
+            </button>
+          </div>
+
+          <!-- 4 Key Trust Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#1F2937]">
+            <div class="p-3 rounded-xl bg-[#111827]/60 border border-[#1F2937]/80">
+              <div class="font-mono font-bold text-xl sm:text-2xl text-white">$14.2B+</div>
+              <div class="text-xs text-slate-400 mt-0.5">Assets Under Custody</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111827]/60 border border-[#1F2937]/80">
+              <div class="font-mono font-bold text-xl sm:text-2xl text-emerald-400">0%</div>
+              <div class="text-xs text-slate-400 mt-0.5">Equities & ETFs Fees</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111827]/60 border border-[#1F2937]/80">
+              <div class="font-mono font-bold text-xl sm:text-2xl text-amber-400">24/7</div>
+              <div class="text-xs text-slate-400 mt-0.5">Live Global Execution</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111827]/60 border border-[#1F2937]/80">
+              <div class="font-mono font-bold text-xl sm:text-2xl text-white">SIPC</div>
+              <div class="text-xs text-slate-400 mt-0.5">Regulated & Insured</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Simulated Institutional Portfolio Terminal Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-[#111827] border border-[#1F2937] shadow-[0_24px_60px_rgba(0,0,0,0.75)] overflow-hidden relative">
+            <!-- Top Window Bar -->
+            <div class="px-5 py-3.5 bg-[#0D1320] border-b border-[#1F2937] flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-2 text-xs font-mono text-slate-400">MBI-PRO TERMINAL // LIVE</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-semibold">
+                MARKET OPEN
+              </span>
+            </div>
+
+            <!-- Terminal Body -->
+            <div class="p-5 sm:p-6 space-y-5">
+              <!-- Portfolio Balance Header -->
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-slate-400 font-medium">Total Portfolio Equity</span>
+                  <div id="terminal-balance" class="font-mono font-bold text-3xl sm:text-4xl text-white mt-1 tracking-tight">
+                    $184,920.45
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span id="terminal-pnl" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold">
+                    +$3,412.80 (+1.88%)
+                  </span>
+                  <div class="text-[11px] text-slate-400 mt-1 font-mono">Today's Return</div>
+                </div>
+              </div>
+
+              <!-- Timeframe Toggle Pills -->
+              <div class="flex items-center gap-1.5 bg-[#090D16] p-1 rounded-xl border border-[#1F2937]">
+                <button onclick="setTerminalRange('1D', this)" class="terminal-tf-btn flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#111827] text-emerald-400 border border-emerald-500/30">1D</button>
+                <button onclick="setTerminalRange('1W', this)" class="terminal-tf-btn flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white">1W</button>
+                <button onclick="setTerminalRange('1M', this)" class="terminal-tf-btn flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white">1M</button>
+                <button onclick="setTerminalRange('1Y', this)" class="terminal-tf-btn flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white">1Y</button>
+                <button onclick="setTerminalRange('ALL', this)" class="terminal-tf-btn flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white">ALL</button>
+              </div>
+
+              <!-- Interactive SVG Portfolio Chart -->
+              <div class="relative h-44 w-full bg-[#090D16]/70 rounded-xl border border-[#1F2937] p-3">
+                <svg id="hero-terminal-svg" class="w-full h-full overflow-visible" viewBox="0 0 400 140" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="emeraldAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#10B981" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#10B981" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle horizontal grid lines -->
+                  <line x1="0" y1="35" x2="400" y2="35" stroke="#1F2937" stroke-dasharray="4 4" />
+                  <line x1="0" y1="70" x2="400" y2="70" stroke="#1F2937" stroke-dasharray="4 4" />
+                  <line x1="0" y1="105" x2="400" y2="105" stroke="#1F2937" stroke-dasharray="4 4" />
+                  <path id="terminal-area-path" fill="url(#emeraldAreaGrad)" d="" />
+                  <path id="terminal-line-path" fill="none" stroke="#10B981" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" d="" />
+                  <circle id="terminal-pulse-dot" cx="395" cy="25" r="4.5" fill="#10B981" stroke="#090D16" stroke-width="2" />
+                </svg>
+              </div>
+
+              <!-- Quick Watchlist Rows Inside Terminal -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                  <span>ACTIVE POSITIONS</span>
+                  <span>INSTANT ORDER</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[#090D16] border border-[#1F2937] hover:border-emerald-500/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-mono font-bold text-xs text-emerald-400">VOO</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">Vanguard S&P 500 ETF</div>
+                      <div class="text-xs text-slate-400 font-mono">140.50 Shares</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-right font-mono">
+                      <div class="text-sm font-bold text-white">$548.20</div>
+                      <div class="text-xs text-emerald-400">+1.24%</div>
+                    </div>
+                    <button onclick="openDemoTradeModal('VOO', 'Vanguard S&P 500 ETF', 548.20)" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-[#090D16] font-semibold text-xs transition">
+                      Trade
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[#090D16] border border-[#1F2937] hover:border-amber-500/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center font-mono font-bold text-xs text-amber-400">BTC</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">Bitcoin Spot Institutional</div>
+                      <div class="text-xs text-slate-400 font-mono">0.8500 BTC</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-right font-mono">
+                      <div class="text-sm font-bold text-white">$96,410.00</div>
+                      <div class="text-xs text-emerald-400">+3.42%</div>
+                    </div>
+                    <button onclick="openDemoTradeModal('BTC', 'Bitcoin Spot Institutional', 96410.00)" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-400 text-amber-300 hover:text-[#090D16] font-semibold text-xs transition">
+                      Trade
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIVE MARKET OVERVIEW SECTION ==================== -->
+  <section id="markets" class="py-20 bg-[#0B101B] border-y border-[#1F2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header & Interactive Category Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Real-Time Global Liquidity</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Multi-Asset Market Watch
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+            Trade over 12,000+ global instruments with institutional spreads, fractional shares, and live simulated order execution.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap items-center gap-2 bg-[#111827] p-1.5 rounded-xl border border-[#1F2937]" id="market-tabs">
+          <button onclick="switchMarketTab('Stocks')" data-tab="Stocks" class="market-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-[#090D16] transition">Stocks</button>
+          <button onclick="switchMarketTab('ETFs')" data-tab="ETFs" class="market-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">ETFs</button>
+          <button onclick="switchMarketTab('Crypto')" data-tab="Crypto" class="market-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Crypto</button>
+          <button onclick="switchMarketTab('Commodities')" data-tab="Commodities" class="market-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Commodities</button>
+          <button onclick="switchMarketTab('Forex')" data-tab="Forex" class="market-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Forex</button>
+        </div>
+      </div>
+
+      <!-- Market Table Card -->
+      <div class="rounded-2xl bg-[#111827] border border-[#1F2937] overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#1F2937] bg-[#0D1320] text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                <th class="py-4 px-5">Instrument</th>
+                <th class="py-4 px-5 text-right">Last Price</th>
+                <th class="py-4 px-5 text-right">24h Change</th>
+                <th class="py-4 px-5 text-center hidden sm:table-cell">7D Trend</th>
+                <th class="py-4 px-5 text-right hidden md:table-cell">24h Volume</th>
+                <th class="py-4 px-5 text-right">Execution</th>
+              </tr>
+            </thead>
+            <tbody id="market-table-body" class="divide-y divide-[#1F2937] text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE PORTFOLIO & COMPOUND GROWTH SIMULATOR ==================== -->
+  <section id="simulator" class="py-20 bg-[#090D16] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Wealth Projection Engine</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+          Simulate Your Long-Term Trajectory
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Adjust your initial deposit, recurring monthly contribution, time horizon, and institutional risk profile to model projected portfolio compounding.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Controls Card -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#111827] border border-[#1F2937] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-6">
+            <!-- Initial Deposit -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="sim-initial" class="text-sm font-medium text-slate-300">Initial Deposit</label>
+                <span id="sim-initial-val" class="font-mono font-bold text-emerald-400 text-base">$10,000</span>
+              </div>
+              <input id="sim-initial" type="range" min="1000" max="250000" step="1000" value="10000" class="w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                <span>$1,000</span>
+                <span>$250,000</span>
+              </div>
+            </div>
+
+            <!-- Monthly Contribution -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="sim-monthly" class="text-sm font-medium text-slate-300">Monthly Contribution</label>
+                <span id="sim-monthly-val" class="font-mono font-bold text-emerald-400 text-base">$750/mo</span>
+              </div>
+              <input id="sim-monthly" type="range" min="100" max="10000" step="50" value="750" class="w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                <span>$100</span>
+                <span>$10,000</span>
+              </div>
+            </div>
+
+            <!-- Investment Horizon -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="sim-years" class="text-sm font-medium text-slate-300">Time Horizon</label>
+                <span id="sim-years-val" class="font-mono font-bold text-amber-400 text-base">15 Years</span>
+              </div>
+              <input id="sim-years" type="range" min="3" max="35" step="1" value="15" class="w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                <span>3 Yrs</span>
+                <span>35 Yrs</span>
+              </div>
+            </div>
+
+            <!-- Risk Profile Selector -->
+            <div>
+              <span class="block text-sm font-medium text-slate-300 mb-2.5">Institutional Strategy Profile</span>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="setRiskProfile('conservative')" id="risk-conservative" class="risk-btn p-3 rounded-xl bg-[#090D16] border border-[#1F2937] text-left transition">
+                  <div class="text-xs font-bold text-white">Conservative</div>
+                  <div class="font-mono text-xs text-slate-400 mt-0.5">5.8% APY</div>
+                </button>
+                <button type="button" onclick="setRiskProfile('balanced')" id="risk-balanced" class="risk-btn p-3 rounded-xl bg-emerald-500/15 border border-emerald-500 text-left transition">
+                  <div class="text-xs font-bold text-emerald-300">Balanced</div>
+                  <div class="font-mono text-xs text-emerald-400 mt-0.5">8.4% APY</div>
+                </button>
+                <button type="button" onclick="setRiskProfile('growth')" id="risk-growth" class="risk-btn p-3 rounded-xl bg-[#090D16] border border-[#1F2937] text-left transition">
+                  <div class="text-xs font-bold text-white">Growth</div>
+                  <div class="font-mono text-xs text-amber-400 mt-0.5">11.2% APY</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openAuthModal('signup')" class="w-full py-3.5 rounded-xl font-bold text-sm text-[#090D16] bg-gradient-to-r from-emerald-400 to-amber-400 hover:opacity-95 transition shadow-lg">
+            Lock In This Strategy &rarr;
+          </button>
+        </div>
+
+        <!-- Interactive SVG Chart & Breakdown Card -->
+        <div class="lg:col-span-7 rounded-2xl bg-[#111827] border border-[#1F2937] p-6 sm:p-8 flex flex-col justify-between">
+          <!-- KPI Summary Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 border-b border-[#1F2937]">
+            <div>
+              <span class="text-xs text-slate-400 uppercase tracking-wider">Projected Future Value</span>
+              <div id="sim-total-future" class="font-mono font-extrabold text-2xl sm:text-3xl text-emerald-400 mt-1">$419,840</div>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 uppercase tracking-wider">Total Principal Invested</span>
+              <div id="sim-total-principal" class="font-mono font-bold text-xl sm:text-2xl text-white mt-1">$145,000</div>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 uppercase tracking-wider">Compound Market Gains</span>
+              <div id="sim-total-gains" class="font-mono font-bold text-xl sm:text-2xl text-amber-400 mt-1">+$274,840</div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Projection Graph -->
+          <div class="my-6 relative h-64 w-full bg-[#090D16] rounded-xl border border-[#1F2937] p-4">
+            <svg id="growth-chart-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 220" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="simGrowthGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0.02" />
+                </linearGradient>
+                <linearGradient id="simPrincipalGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <!-- Gridlines -->
+              <line x1="0" y1="44" x2="600" y2="44" stroke="#1F2937" stroke-dasharray="4 4" />
+              <line x1="0" y1="88" x2="600" y2="88" stroke="#1F2937" stroke-dasharray="4 4" />
+              <line x1="0" y1="132" x2="600" y2="132" stroke="#1F2937" stroke-dasharray="4 4" />
+              <line x1="0" y1="176" x2="600" y2="176" stroke="#1F2937" stroke-dasharray="4 4" />
+
+              <!-- Total Portfolio Value Area & Line -->
+              <path id="sim-growth-area" fill="url(#simGrowthGrad)" d="" />
+              <path id="sim-growth-line" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" d="" />
+
+              <!-- Principal Invested Area & Line -->
+              <path id="sim-principal-area" fill="url(#simPrincipalGrad)" d="" />
+              <path id="sim-principal-line" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4" d="" />
+            </svg>
+
+            <!-- Legend Overlay -->
+            <div class="absolute top-3 left-4 flex items-center gap-4 text-xs font-mono bg-[#111827]/90 px-3 py-1.5 rounded-lg border border-[#1F2937]">
+              <span class="flex items-center gap-1.5 text-emerald-400">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Projected Value
+              </span>
+              <span class="flex items-center gap-1.5 text-amber-400">
+                <span class="w-2.5 h-0.5 bg-amber-400"></span> Principal
+              </span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 leading-relaxed">
+            *Hypothetical projections assume monthly compounding and dividend reinvestment. Historical market performance does not guarantee future returns.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INVESTMENT SOLUTIONS / ACCOUNT TIERS ==================== -->
+  <section id="solutions" class="py-20 bg-[#0B101B] border-t border-[#1F2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Tailored Architecture</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Institutional Accounts for Every Strategy
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">
+          Whether you actively trade order books or automate long-term wealth, every tier includes zero-commission equities and 24/7 support.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Tier 1: Self-Directed Brokerage -->
+        <div class="rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-emerald-500/50 p-6 flex flex-col justify-between transition group">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Self-Directed Brokerage</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Full control over US & international stocks, options, ETFs, and spot crypto with Level 2 market depth.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-300 font-medium">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> $0 Commission Stocks & ETFs</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Fractional Shares from $1</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Extended Pre & After-Hours</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('signup')" class="mt-7 w-full py-2.5 rounded-xl bg-[#090D16] group-hover:bg-emerald-500 text-slate-200 group-hover:text-[#090D16] border border-[#1F2937] group-hover:border-emerald-500 font-semibold text-xs transition">
+            Open Brokerage Account
+          </button>
+        </div>
+
+        <!-- Tier 2: Automated Smart Portfolios (Featured) -->
+        <div class="rounded-2xl bg-gradient-to-b from-[#161F33] to-[#111827] border-2 border-emerald-500/70 p-6 flex flex-col justify-between relative shadow-[0_0_40px_rgba(16,185,129,0.12)]">
+          <div class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 text-[#090D16] font-mono font-bold text-[10px] uppercase tracking-wider">
+            Most Popular
+          </div>
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Automated Smart Portfolios</h3>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              Algorithmically rebalanced multi-asset portfolios with automated tax-loss harvesting and dividend reinvestment.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-200 font-medium">
+              <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> Daily Tax-Loss Harvesting</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> Auto-Rebalancing & DRIP</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> 0.15% Flat Advisory Fee</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('signup')" class="mt-7 w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-[#090D16] font-bold text-xs shadow-lg hover:opacity-95 transition">
+            Build Smart Portfolio
+          </button>
+        </div>
+
+        <!-- Tier 3: Retirement & Tax-Advantaged -->
+        <div class="rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-emerald-500/50 p-6 flex flex-col justify-between transition group">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Retirement & Tax-Advantaged</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Maximize tax-free compounding with Traditional, Roth, SEP IRAs, and TFSA/RRSP-equivalent shelter structures.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-300 font-medium">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> 1.5% Instant IRA Match</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Zero Account Maintenance Fees</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Seamless 401(k) Rollovers</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('signup')" class="mt-7 w-full py-2.5 rounded-xl bg-[#090D16] group-hover:bg-emerald-500 text-slate-200 group-hover:text-[#090D16] border border-[#1F2937] group-hover:border-emerald-500 font-semibold text-xs transition">
+            Open Retirement Account
+          </button>
+        </div>
+
+        <!-- Tier 4: High-Yield Cash Reserve -->
+        <div class="rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-amber-500/50 p-6 flex flex-col justify-between transition group">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">High-Yield Cash Reserve</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Earn institutional Treasury yields on uninvested cash with instant liquidity and zero lock-up periods.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-300 font-medium">
+              <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> <span class="font-mono font-bold text-amber-400">4.85% APY</span> Variable Yield</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> Up to $2.5M FDIC Sweep</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> Instant Buying Power</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('signup')" class="mt-7 w-full py-2.5 rounded-xl bg-[#090D16] group-hover:bg-amber-400 text-slate-200 group-hover:text-[#090D16] border border-[#1F2937] group-hover:border-amber-400 font-semibold text-xs transition">
+            Activate Cash Reserve
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INSTITUTIONAL RESEARCH & INSIGHTS ==================== -->
+  <section id="insights" class="py-20 bg-[#090D16] border-t border-[#1F2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Desk Intelligence</span>
+          <h2 class="font-display font-bold text-3xl text-white mt-2">Institutional Market Briefings</h2>
+        </div>
+        <button onclick="showToast('Subscribed to Daily Pre-Market Institutional Briefing')" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5">
+          <span>Subscribe to Daily Desk Note</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-2xl bg-[#111827] border border-[#1F2937] p-6 hover:border-slate-600 transition">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+            <span class="text-emerald-400">MACRO & RATES</span>
+            <span>5 MIN READ</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">
+            Treasury Yield Curves & Equity Rotation: Positioning for Q4 Liquidity
+          </h3>
+          <p class="text-slate-400 text-sm mt-2.5 leading-relaxed">
+            Our fixed-income desk breaks down institutional capital flows between short-duration T-bills and large-cap quality growth equities.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-[#111827] border border-[#1F2937] p-6 hover:border-slate-600 transition">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+            <span class="text-amber-400">AI INFRASTRUCTURE</span>
+            <span>7 MIN READ</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">
+            Semiconductor CapEx Cycles & Energy Grid Bottlenecks in 2026
+          </h3>
+          <p class="text-slate-400 text-sm mt-2.5 leading-relaxed">
+            Analyzing hyperscaler balance sheets, data center power demand, and ETF exposure across critical infrastructure leaders.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-[#111827] border border-[#1F2937] p-6 hover:border-slate-600 transition">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+            <span class="text-emerald-400">PORTFOLIO ARCHITECTURE</span>
+            <span>4 MIN READ</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">
+            How Automated Tax-Loss Harvesting Adds Up to 1.15% in Annual After-Tax Alpha
+          </h3>
+          <p class="text-slate-400 text-sm mt-2.5 leading-relaxed">
+            A quantitative look at continuous volatility harvesting without disrupting your target asset allocation.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHY CHOOSE MY BEST INVESTMENT (SECURITY & TRUST) ==================== -->
+  <section id="security" class="py-20 bg-[#0B101B] border-t border-[#1F2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#111827] border border-[#1F2937] p-8 sm:p-12">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Fortress Custody & Transparency</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Why Serious Investors Choose My Best Investment
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Bank-Grade 256-Bit Encryption</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Hardware security keys (FIDO2/WebAuthn), biometric passkeys, and cold-storage multi-sig vaults protect every session and asset.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">SIPC & Regulatory Protection</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Securities protected up to $500,000 (including $250,000 for cash claims) through SIPC membership and segregated tier-1 custodian banks.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Fractional Shares from $1</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Own slices of high-priced blue-chip stocks and institutional ETFs down to the sixth decimal place with real-time dollar-based orders.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Zero Hidden Fees</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              No account minimums, no inactivity charges, and transparent NBBO price-improvement execution across every order ticket.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFESSIONAL FINANCIAL FOOTER ==================== -->
+  <footer class="bg-[#060910] border-t border-[#1F2937] pt-16 pb-12 text-slate-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#1F2937]">
+        <!-- Brand & Newsletter -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4" stroke="#F59E0B" />
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-lg text-white">
+              My Best <span class="text-emerald-400">Investment</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+            Institutional-grade execution, automated wealth architecture, and insured multi-asset custody built for modern investors.
+          </p>
+
+          <!-- Newsletter Form -->
+          <form onsubmit="handleNewsletterSubmit(event)" class="pt-2 max-w-md">
+            <label for="footer-email" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
+              Receive Morning Market Intelligence
+            </label>
+            <div class="flex gap-2">
+              <input id="footer-email" type="email" required placeholder="investor@domain.com" class="flex-1 px-4 py-2.5 rounded-xl bg-[#111827] border border-[#1F2937] text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090D16] font-bold text-xs transition">
+                Subscribe
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Quick Links Columns -->
+        <div class="lg:col-span-2 space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-white font-semibold">Markets</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#markets" class="hover:text-emerald-400 transition">US & Global Equities</a></li>
+            <li><a href="#markets" class="hover:text-emerald-400 transition">Index & Dividend ETFs</a></li>
+            <li><a href="#markets" class="hover:text-emerald-400 transition">Spot Digital Assets</a></li>
+            <li><a href="#markets" class="hover:text-emerald-400 transition">Commodities & Metals</a></li>
+            <li><a href="#markets" class="hover:text-emerald-400 transition">Institutional Forex</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-white font-semibold">Accounts</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#solutions" class="hover:text-emerald-400 transition">Self-Directed Brokerage</a></li>
+            <li><a href="#solutions" class="hover:text-emerald-400 transition">Smart Portfolios</a></li>
+            <li><a href="#solutions" class="hover:text-emerald-400 transition">Retirement & IRAs</a></li>
+            <li><a href="#solutions" class="hover:text-emerald-400 transition">4.85% Cash Reserve</a></li>
+            <li><a href="#simulator" class="hover:text-emerald-400 transition">Compound Simulator</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-white font-semibold">Governance & Legal</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#security" class="hover:text-emerald-400 transition">SIPC & Custodian Disclosures</a></li>
+            <li><a href="#security" class="hover:text-emerald-400 transition">Form CRS & Fee Schedule</a></li>
+            <li><a href="#security" class="hover:text-emerald-400 transition">256-Bit Security Architecture</a></li>
+            <li><a href="#security" class="hover:text-emerald-400 transition">Privacy & Data Protection</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Regulatory Disclaimers -->
+      <div class="pt-8 space-y-3 text-[11px] text-slate-500 leading-relaxed">
+        <p>
+          <strong class="text-slate-400">Important Regulatory Disclosures:</strong> Brokerage services are offered through My Best Investment Securities LLC, Member FINRA/SIPC. Advisory services are provided by My Best Investment Advisors LLC, an SEC-registered investment adviser. Securities in your account are protected up to $500,000 (including $250,000 for claims for cash). Explanatory brochure available upon request or at www.sipc.org.
+        </p>
+        <p>
+          All investments involve risk, including the possible loss of principal. Cryptocurrency execution and custody services are provided through regulated digital asset custodians and are not covered by SIPC insurance. Market quotes and terminal balances displayed on this interface are live-simulated demonstrations for illustrative purposes.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row justify-between items-center gap-2 text-slate-400">
+          <span>&copy; 2026 My Best Investment Holdings Inc. All rights reserved.</span>
+          <span class="font-mono text-[11px] text-emerald-400">SYSTEM STATUS: ALL ENGINES OPERATIONAL (99.998% UPTIME)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: OPEN ACCOUNT / LOG IN MODAL ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#111827] border border-[#1F2937] shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="px-6 py-4 bg-[#0D1320] border-b border-[#1F2937] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h3 id="auth-modal-title" class="font-display font-bold text-base text-white">Open Institutional Account</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <!-- Switch Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 bg-[#090D16] p-1 rounded-xl border border-[#1F2937] mb-5">
+          <button type="button" id="tab-signup" onclick="setAuthMode('signup')" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-[#090D16] transition">
+            Create Account
+          </button>
+          <button type="button" id="tab-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+            Client Log In
+          </button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="signup-fields" class="space-y-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Legal Name</label>
+              <input type="text" id="auth-name" placeholder="Jordan Vance" class="w-full px-4 py-2.5 rounded-xl bg-[#090D16] border border-[#1F2937] text-white text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Primary Account Type</label>
+              <select id="auth-account-type" class="w-full px-4 py-2.5 rounded-xl bg-[#090D16] border border-[#1F2937] text-white text-sm focus:outline-none focus:border-emerald-500">
+                <option>Self-Directed Individual Brokerage ($0 Fee)</option>
+                <option>Automated Smart Portfolio (0.15% APY)</option>
+                <option>Tax-Advantaged Retirement IRA (1.5% Match)</option>
+                <option>High-Yield Cash Reserve (4.85% APY)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+            <input type="email" required placeholder="name@institution.com" class="w-full px-4 py-2.5 rounded-xl bg-[#090D16] border border-[#1F2937] text-white text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+            <input type="password" required placeholder="••••••••••••" class="w-full px-4 py-2.5 rounded-xl bg-[#090D16] border border-[#1F2937] text-white text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl font-bold text-sm text-[#090D16] bg-gradient-to-r from-emerald-400 to-amber-400 hover:opacity-95 shadow-lg transition">
+            Complete Instant Application
+          </button>
+        </form>
+
+        <p class="text-[11px] text-slate-500 text-center mt-4">
+          Protected by 256-bit TLS encryption & hardware passkey support.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: LIVE DEMO ORDER TICKET TERMINAL ==================== -->
+  <div id="trade-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#111827] border border-[#1F2937] shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-[#0D1320] border-b border-[#1F2937] flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Simulated Paper Trading Desk</span>
+          <h3 id="trade-modal-header" class="font-display font-bold text-base text-white">Buy NVDA • NVIDIA Corp.</h3>
+        </div>
+        <button onclick="closeDemoTradeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="executeDemoOrder(event)" class="p-6 space-y-4">
+        <!-- Buy / Sell Toggle -->
+        <div class="grid grid-cols-2 gap-2 bg-[#090D16] p-1 rounded-xl border border-[#1F2937]">
+          <button type="button" id="order-side-buy" onclick="setOrderSide('BUY')" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-[#090D16] transition">BUY</button>
+          <button type="button" id="order-side-sell" onclick="setOrderSide('SELL')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">SELL</button>
+        </div>
+
+        <div class="flex justify-between items-center p-3 rounded-xl bg-[#090D16] border border-[#1F2937]">
+          <span class="text-xs text-slate-400">Live Market Quote</span>
+          <span id="trade-modal-price" class="font-mono font-bold text-base text-white">$142.85</span>
+        </div>
+
+        <div>
+          <label for="trade-usd-amount" class="block text-xs font-medium text-slate-300 mb-1.5">Investment Amount (USD)</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-2.5 text-slate-400 font-mono text-sm">$</span>
+            <input id="trade-usd-amount" type="number" min="1" step="any" value="2500" oninput="updateEstimatedShares()" required class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-[#090D16] border border-[#1F2937] text-white font-mono text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs border-t border-[#1F2937] pt-3 font-mono">
+          <div class="flex justify-between text-slate-400">
+            <span>Estimated Shares</span>
+            <span id="trade-est-shares" class="text-white font-semibold">17.5009</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Brokerage Commission</span>
+            <span class="text-emerald-400 font-semibold">$0.00 (0%)</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Available Demo Buying Power</span>
+            <span class="text-amber-400 font-semibold">$250,000.00</span>
+          </div>
+        </div>
+
+        <button type="submit" id="trade-submit-btn" class="w-full py-3.5 rounded-xl font-bold text-sm text-[#090D16] bg-emerald-400 hover:bg-emerald-300 shadow-lg transition">
+          Submit Instant Buy Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION BANNER ==================== -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-[#111827] border border-emerald-500/60 px-4 py-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.8)] flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-message" class="text-xs sm:text-sm font-medium text-white">Order executed successfully.</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. LIVE TICKER TAPE DATA & RENDERING
+    const tickerAssets = [
+      { sym: 'SPY', name: 'S&P 500 ETF', price: 598.42, change: '+1.18%', up: true },
+      { sym: 'QQQ', name: 'Invesco QQQ', price: 514.90, change: '+1.64%', up: true },
+      { sym: 'NVDA', name: 'NVIDIA Corp.', price: 142.85, change: '+3.12%', up: true },
+      { sym: 'AAPL', name: 'Apple Inc.', price: 234.18, change: '+0.74%', up: true },
+      { sym: 'MSFT', name: 'Microsoft', price: 448.60, change: '-0.32%', up: false },
+      { sym: 'BTC', name: 'Bitcoin', price: 96410.00, change: '+3.42%', up: true },
+      { sym: 'ETH', name: 'Ethereum', price: 3420.50, change: '+2.15%', up: true },
+      { sym: 'XAU', name: 'Spot Gold', price: 2742.30, change: '+0.89%', up: true },
+      { sym: 'EUR/USD', name: 'Euro / Dollar', price: 1.0842, change: '-0.11%', up: false }
+    ];
+
+    function renderTickerTape() {
+      const track = document.getElementById('top-ticker-track');
+      const itemsHTML = tickerAssets.map(item => `
+        <div class="inline-flex items-center gap-2.5 px-6 border-r border-[#1F2937]">
+          <span class="font-bold text-white">${item.sym}</span>
+          <span class="text-slate-300">$${item.price.toLocaleString('en-US', { minimumFractionDigits: item.price < 10 ? 4 : 2, maximumFractionDigits: item.price < 10 ? 4 : 2 })}</span>
+          <span class="${item.up ? 'text-emerald-400' : 'text-rose-400'} font-semibold">${item.change}</span>
+        </div>
+      `).join('');
+      // Duplicate twice for seamless infinite scrolling
+      track.innerHTML = itemsHTML + itemsHTML;
+    }
+
+    // 2. HERO TERMINAL CHART & TIMEFRAME SWITCHER
+    const terminalRanges = {
+      '1D': {
+        balance: '$184,920.45',
+        pnl: '+$3,412.80 (+1.88%)',
+        points: [115, 110, 102, 108, 92, 86, 89, 74, 65, 68, 52, 44, 38, 25]
+      },
+      '1W': {
+        balance: '$184,920.45',
+        pnl: '+$8,190.15 (+4.63%)',
+        points: [125, 118, 112, 98, 104, 88, 79, 72, 60, 54, 48, 36, 30, 22]
+      },
+      '1M': {
+        balance: '$184,920.45',
+        pnl: '+$14,620.00 (+8.58%)',
+        points: [130, 124, 115, 118, 102, 95, 84, 88, 70, 62, 50, 42, 31, 20]
+      },
+      '1Y': {
+        balance: '$184,920.45',
+        pnl: '+$41,850.90 (+29.25%)',
+        points: [134, 128, 120, 110, 105, 96, 85, 76, 68, 55, 45, 38, 28, 18]
+      },
+      'ALL': {
+        balance: '$184,920.45',
+        pnl: '+$109,920.45 (+146.5%)',
+        points: [136, 132, 126, 118, 109, 99, 91, 80, 71, 60, 49, 37, 26, 15]
+      }
+    };
+
+    function setTerminalRange(rangeKey, btnEl) {
+      const data = terminalRanges[rangeKey];
+      if (!data) return;
+
+      document.getElementById('terminal-balance').textContent = data.balance;
+      document.getElementById('terminal-pnl').textContent = data.pnl;
+
+      // Update active button styles
+      document.querySelectorAll('.terminal-tf-btn').forEach(b => {
+        b.className = 'terminal-tf-btn flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white';
+      });
+      if (btnEl) {
+        btnEl.className = 'terminal-tf-btn flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#111827] text-emerald-400 border border-emerald-500/30';
+      }
+
+      // Draw SVG path
+      const pts = data.points;
+      const stepX = 395 / (pts.length - 1);
+      let dLine = '';
+      pts.forEach((y, idx) => {
+        const x = (idx * stepX).toFixed(1);
+        dLine += (idx === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+      });
+      const dArea = `${dLine} L 395 140 L 0 140 Z`;
+
+      document.getElementById('terminal-line-path').setAttribute('d', dLine);
+      document.getElementById('terminal-area-path').setAttribute('d', dArea);
+      const dot = document.getElementById('terminal-pulse-dot');
+      dot.setAttribute('cx', '395');
+      dot.setAttribute('cy', pts[pts.length - 1]);
+    }
+
+    // 3. MULTI-ASSET MARKET WATCH TABS & TABLE
+    const marketData = {
+      Stocks: [
+        { sym: 'NVDA', name: 'NVIDIA Corporation', price: 142.85, change: '+3.12%', up: true, vol: '$41.2B', spark: '0,24 15,20 30,22 45,14 60,12 75,6' },
+        { sym: 'MSFT', name: 'Microsoft Corporation', price: 448.60, change: '+1.08%', up: true, vol: '$19.8B', spark: '0,22 15,19 30,17 45,15 60,10 75,8' },
+        { sym: 'AAPL', name: 'Apple Inc.', price: 234.18, change: '+0.74%', up: true, vol: '$24.5B', spark: '0,20 15,21 30,16 45,14 60,12 75,9' },
+        { sym: 'TSLA', name: 'Tesla Inc.', price: 348.20, change: '-1.15%', up: false, vol: '$32.1B', spark: '0,10 15,12 30,15 45,14 60,20 75,23' },
+        { sym: 'AMZN', name: 'Amazon.com Inc.', price: 218.45, change: '+1.92%', up: true, vol: '$18.4B', spark: '0,25 15,22 30,18 45,13 60,9 75,7' }
+      ],
+      ETFs: [
+        { sym: 'VOO', name: 'Vanguard S&P 500 Index ETF', price: 548.20, change: '+1.24%', up: true, vol: '$6.4B', spark: '0,24 15,21 30,18 45,14 60,11 75,7' },
+        { sym: 'QQQ', name: 'Invesco QQQ Trust Series 1', price: 514.90, change: '+1.64%', up: true, vol: '$14.9B', spark: '0,25 15,20 30,16 45,12 60,9 75,5' },
+        { sym: 'SCHD', name: 'Schwab US Dividend Equity ETF', price: 86.45, change: '+0.62%', up: true, vol: '$1.8B', spark: '0,20 15,18 30,17 45,15 60,13 75,11' },
+        { sym: 'VTI', name: 'Vanguard Total Stock Market ETF', price: 294.10, change: '+1.19%', up: true, vol: '$2.7B', spark: '0,23 15,20 30,17 45,14 60,10 75,8' }
+      ],
+      Crypto: [
+        { sym: 'BTC', name: 'Bitcoin Spot Institutional', price: 96410.00, change: '+3.42%', up: true, vol: '$52.8B', spark: '0,26 15,22 30,15 45,16 60,8 75,4' },
+        { sym: 'ETH', name: 'Ethereum Spot Institutional', price: 3420.50, change: '+2.15%', up: true, vol: '$24.1B', spark: '0,24 15,21 30,19 45,13 60,10 75,7' },
+        { sym: 'SOL', name: 'Solana Institutional ETP', price: 218.75, change: '+4.85%', up: true, vol: '$9.4B', spark: '0,27 15,20 30,14 45,11 60,7 75,3' },
+        { sym: 'AVAX', name: 'Avalanche Institutional', price: 44.30, change: '-0.94%', up: false, vol: '$1.6B', spark: '0,11 15,13 30,16 45,18 60,21 75,22' }
+      ],
+      Commodities: [
+        { sym: 'XAU', name: 'Physical Gold Bullion Spot', price: 2742.30, change: '+0.89%', up: true, vol: '$18.2B', spark: '0,22 15,19 30,16 45,14 60,10 75,8' },
+        { sym: 'XAG', name: 'Silver Bullion Spot', price: 32.84, change: '+1.45%', up: true, vol: '$5.1B', spark: '0,24 15,20 30,18 45,12 60,9 75,6' },
+        { sym: 'WTI', name: 'WTI Crude Oil Futures', price: 71.40, change: '-0.68%', up: false, vol: '$12.4B', spark: '0,10 15,14 30,15 45,19 60,21 75,24' }
+      ],
+      Forex: [
+        { sym: 'EUR/USD', name: 'Euro / US Dollar', price: 1.0842, change: '+0.24%', up: true, vol: '$142B', spark: '0,20 15,18 30,16 45,14 60,12 75,10' },
+        { sym: 'USD/CAD', name: 'US Dollar / Canadian Dollar', price: 1.3915, change: '-0.18%', up: false, vol: '$64B', spark: '0,12 15,14 30,16 45,18 60,20 75,22' },
+        { sym: 'GBP/USD', name: 'British Pound / US Dollar', price: 1.2760, change: '+0.41%', up: true, vol: '$88B', spark: '0,23 15,20 30,17 45,13 60,11 75,8' }
+      ]
+    };
+
+    let currentMarketCategory = 'Stocks';
+
+    function switchMarketTab(category) {
+      currentMarketCategory = category;
+      document.querySelectorAll('.market-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === category) {
+          btn.className = 'market-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-[#090D16] transition';
+        } else {
+          btn.className = 'market-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition';
+        }
+      });
+
+      const rows = marketData[category] || [];
+      const tbody = document.getElementById('market-table-body');
+      tbody.innerHTML = rows.map(row => {
+        const formattedPrice = row.price < 10 ? row.price.toFixed(4) : row.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const strokeColor = row.up ? '#10B981' : '#F43F5E';
+        return `
+          <tr class="hover:bg-[#161F33]/60 transition">
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#090D16] border border-[#1F2937] flex items-center justify-center font-mono font-bold text-xs text-emerald-400">
+                  ${row.sym.slice(0, 4)}
+                </div>
+                <div>
+                  <div class="font-bold text-white">${row.sym}</div>
+                  <div class="text-xs text-slate-400">${row.name}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-4 px-5 text-right font-mono font-bold text-white">$${formattedPrice}</td>
+            <td class="py-4 px-5 text-right font-mono font-semibold ${row.up ? 'text-emerald-400' : 'text-rose-400'}">${row.change}</td>
+            <td class="py-4 px-5 text-center hidden sm:table-cell">
+              <svg class="w-20 h-7 mx-auto overflow-visible" viewBox="0 0 75 28">
+                <polyline fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${row.spark}" />
+              </svg>
+            </td>
+            <td class="py-4 px-5 text-right font-mono text-xs text-slate-400 hidden md:table-cell">${row.vol}</td>
+            <td class="py-4 px-5 text-right">
+              <button onclick="openDemoTradeModal('${row.sym}', '${row.name.replace(/'/g, "\\'")}', ${row.price})" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-[#090D16] border border-emerald-500/30 font-semibold text-xs transition">
+                Trade
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 4. INTERACTIVE COMPOUND GROWTH SIMULATOR
+    let selectedAnnualRate = 0.084; // Balanced default (8.4%)
+
+    function setRiskProfile(profile) {
+      const rates = { conservative: 0.058, balanced: 0.084, growth: 0.112 };
+      selectedAnnualRate = rates[profile] || 0.084;
+
+      ['conservative', 'balanced', 'growth'].forEach(key => {
+        const el = document.getElementById(`risk-${key}`);
+        if (key === profile) {
+          el.className = 'risk-btn p-3 rounded-xl bg-emerald-500/15 border border-emerald-500 text-left transition';
+        } else {
+          el.className = 'risk-btn p-3 rounded-xl bg-[#090D16] border border-[#1F2937] text-left transition hover:border-slate-600';
+        }
+      });
+
+      calculateCompoundProjection();
+    }
+
+    function calculateCompoundProjection() {
+      const initial = parseFloat(document.getElementById('sim-initial').value);
+      const monthly = parseFloat(document.getElementById('sim-monthly').value);
+      const years = parseInt(document.getElementById('sim-years').value, 10);
+
+      document.getElementById('sim-initial-val').textContent = `$${initial.toLocaleString('en-US')}`;
+      document.getElementById('sim-monthly-val').textContent = `$${monthly.toLocaleString('en-US')}/mo`;
+      document.getElementById('sim-years-val').textContent = `${years} Years`;
+
+      const monthlyRate = selectedAnnualRate / 12;
+      const growthPoints = [];
+      const principalPoints = [];
+
+      let currentBalance = initial;
+      let currentPrincipal = initial;
+
+      growthPoints.push(currentBalance);
+      principalPoints.push(currentPrincipal);
+
+      for (let y = 1; y <= years; y++) {
+        for (let m = 1; m <= 12; m++) {
+          currentBalance = (currentBalance + monthly) * (1 + monthlyRate);
+          currentPrincipal += monthly;
+        }
+        growthPoints.push(currentBalance);
+        principalPoints.push(currentPrincipal);
+      }
+
+      const finalValue = Math.round(currentBalance);
+      const totalPrincipal = Math.round(currentPrincipal);
+      const totalGains = Math.max(0, finalValue - totalPrincipal);
+
+      document.getElementById('sim-total-future').textContent = `$${finalValue.toLocaleString('en-US')}`;
+      document.getElementById('sim-total-principal').textContent = `$${totalPrincipal.toLocaleString('en-US')}`;
+      document.getElementById('sim-total-gains').textContent = `+$${totalGains.toLocaleString('en-US')}`;
+
+      // Render SVG Chart Curves
+      const maxVal = Math.max(...growthPoints, 1);
+      const width = 600;
+      const height = 210;
+      const topPadding = 25;
+      const usableHeight = height - topPadding;
+      const stepX = width / (growthPoints.length - 1);
+
+      let growthLine = '';
+      let principalLine = '';
+
+      growthPoints.forEach((val, idx) => {
+        const x = (idx * stepX).toFixed(1);
+        const yGrowth = (height - (val / maxVal) * usableHeight).toFixed(1);
+        const yPrin = (height - (principalPoints[idx] / maxVal) * usableHeight).toFixed(1);
+
+        growthLine += idx === 0 ? `M ${x} ${yGrowth}` : ` L ${x} ${yGrowth}`;
+        principalLine += idx === 0 ? `M ${x} ${yPrin}` : ` L ${x} ${yPrin}`;
+      });
+
+      document.getElementById('sim-growth-line').setAttribute('d', growthLine);
+      document.getElementById('sim-growth-area').setAttribute('d', `${growthLine} L ${width} ${height} L 0 ${height} Z`);
+      document.getElementById('sim-principal-line').setAttribute('d', principalLine);
+      document.getElementById('sim-principal-area').setAttribute('d', `${principalLine} L ${width} ${height} L 0 ${height} Z`);
+    }
+
+    ['sim-initial', 'sim-monthly', 'sim-years'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculateCompoundProjection);
+    });
+
+    // 5. AUTH MODAL LOGIC (OPEN ACCOUNT / LOG IN)
+    function openAuthModal(mode = 'signup') {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setAuthMode(mode);
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setAuthMode(mode) {
+      const signupTab = document.getElementById('tab-signup');
+      const loginTab = document.getElementById('tab-login');
+      const signupFields = document.getElementById('signup-fields');
+      const title = document.getElementById('auth-modal-title');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'signup') {
+        signupTab.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-[#090D16] transition';
+        loginTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        signupFields.classList.remove('hidden');
+        title.textContent = 'Open Institutional Account';
+        submitBtn.textContent = 'Complete Instant Application';
+      } else {
+        loginTab.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-[#090D16] transition';
+        signupTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        signupFields.classList.add('hidden');
+        title.textContent = 'Client Portal Log In';
+        submitBtn.textContent = 'Access Trading Terminal';
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      closeAuthModal();
+      showToast('Welcome to My Best Investment — Your encrypted dashboard session is ready.');
+    }
+
+    // 6. DEMO TRADE MODAL LOGIC
+    let activeTradeSymbol = 'NVDA';
+    let activeTradePrice = 142.85;
+    let activeOrderSide = 'BUY';
+
+    function openDemoTradeModal(sym, name, price) {
+      activeTradeSymbol = sym;
+      activeTradePrice = price;
+      document.getElementById('trade-modal-header').textContent = `${sym} • ${name}`;
+      document.getElementById('trade-modal-price').textContent = `$${price.toLocaleString('en-US', { minimumFractionDigits: price < 10 ? 4 : 2, maximumFractionDigits: price < 10 ? 4 : 2 })}`;
+      setOrderSide('BUY');
+      updateEstimatedShares();
+
+      const modal = document.getElementById('trade-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDemoTradeModal() {
+      const modal = document.getElementById('trade-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setOrderSide(side) {
+      activeOrderSide = side;
+      const buyBtn = document.getElementById('order-side-buy');
+      const sellBtn = document.getElementById('order-side-sell');
+      const submitBtn = document.getElementById('trade-submit-btn');
+
+      if (side === 'BUY') {
+        buyBtn.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-[#090D16] transition';
+        sellBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        submitBtn.className = 'w-full py-3.5 rounded-xl font-bold text-sm text-[#090D16] bg-emerald-400 hover:bg-emerald-300 shadow-lg transition';
+        submitBtn.textContent = `Submit Instant Buy Order (${activeTradeSymbol})`;
+      } else {
+        sellBtn.className = 'py-2 rounded-lg text-xs font-bold bg-rose-500 text-white transition';
+        buyBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        submitBtn.className = 'w-full py-3.5 rounded-xl font-bold text-sm text-white bg-rose-500 hover:bg-rose-400 shadow-lg transition';
+        submitBtn.textContent = `Submit Instant Sell Order (${activeTradeSymbol})`;
+      }
+    }
+
+    function updateEstimatedShares() {
+      const usd = parseFloat(document.getElementById('trade-usd-amount').value) || 0;
+      const shares = activeTradePrice > 0 ? (usd / activeTradePrice) : 0;
+      document.getElementById('trade-est-shares').textContent = shares.toFixed(4);
+    }
+
+    function executeDemoOrder(e) {
+      e.preventDefault();
+      const usd = parseFloat(document.getElementById('trade-usd-amount').value) || 0;
+      const shares = (usd / activeTradePrice).toFixed(4);
+      closeDemoTradeModal();
+      showToast(`Executed ${activeOrderSide} order: ${shares} ${activeTradeSymbol} ($${usd.toLocaleString('en-US')}) at $0.00 commission.`);
+    }
+
+    // 7. NEWSLETTER & TOAST NOTIFICATIONS
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      document.getElementById('footer-email').value = '';
+      showToast('Subscribed! Daily institutional pre-market briefings will arrive at 7:00 AM EST.');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4500);
+    }
+
+    // 8. MOBILE MENU TOGGLE
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // 9. SIMULATED REAL-TIME MICRO PRICE JITTER FOR LIVE FEEL
+    function simulateLiveTicks() {
+      // Slightly fluctuate first 3 stocks in active view every 3.5 seconds
+      const list = marketData[currentMarketCategory];
+      if (list && list.length > 0) {
+        const randomIdx = Math.floor(Math.random() * list.length);
+        const delta = (Math.random() - 0.48) * (list[randomIdx].price * 0.0015);
+        list[randomIdx].price = Math.max(0.01, +(list[randomIdx].price + delta).toFixed(list[randomIdx].price < 10 ? 4 : 2));
+        switchMarketTab(currentMarketCategory);
+      }
+    }
+
+    // Initialize Page State on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTickerTape();
+      setTerminalRange('1D', document.querySelector('.terminal-tf-btn'));
+      switchMarketTab('Stocks');
+      calculateCompoundProjection();
+      setInterval(simulateLiveTicks, 3500);
+    });
+  </script>
+</body>
+</html>
